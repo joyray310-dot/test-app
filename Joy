@@ -1,0 +1,32 @@
+# SSC Quick Solver - Math & Physics
+import math
+
+def calculate_slope(x1, y1, x2, y2):
+    # ঢাল নির্ণয়ের সূত্র: (y2 - y1) / (x2 - x1)
+    try:
+        slope = (y2 - y1) / (x2 - x1)
+        return slope
+    except ZeroDivisionError:
+        return "অসংজ্ঞায়িত (Vertical Line)"
+
+def physics_force(m, a):
+    # নিউটনের ২য় সূত্র: F = ma
+    return m * a
+
+print("--- SSC Quick Solver ---")
+print("১. স্থানাঙ্ক জ্যামিতি (Slope Calculate)")
+print("২. বল ও গতি (Force Calculate)")
+
+choice = input("আপনার পছন্দ নির্বাচন করুন (১/২): ")
+
+if choice == '১':
+    x1 = float(input("x1: "))
+    y1 = float(input("y1: "))
+    x2 = float(input("x2: "))
+    y2 = float(input("y2: "))
+    print(f"রেখাটির ঢাল হলো: {calculate_slope(x1, y1, x2, y2)}")
+
+elif choice == '২':
+    m = float(input("ভর (kg): "))
+    a = float(input("ত্বরণ (m/s^2): "))
+    print(f"প্রযুক্ত বল (F) হলো: {physics_force(m, a)} Newton")
